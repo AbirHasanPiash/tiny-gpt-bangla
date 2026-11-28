@@ -1,6 +1,6 @@
 # The same commands work in every project. Run `make` to list them.
 .DEFAULT_GOAL := help
-.PHONY: help setup lint fmt test eval check up down keys clean
+.PHONY: help setup lint fmt test eval check up down keys clean data bpe costs
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-6s %s\n", $$1, $$2}'
@@ -38,3 +38,12 @@ keys: ## Check API keys and Langfuse tracing
 clean: ## Delete caches (safe: they are rebuilt)
 	rm -rf .pytest_cache .ruff_cache
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +
+
+data: ## Download the small corpora into data/
+	uv run python -m tiny_gpt_bangla.corpus
+
+bpe: ## Train the Bangla + English tokenizer
+	uv run python -m tiny_gpt_bangla.bpe
+
+costs: ## Measure Bangla vs English tokens across tokenizers
+	uv run --env-file .env python -m tiny_gpt_bangla.token_costs

@@ -7,7 +7,15 @@ authors = [
     { name = "MD. ABIR HASAN PIASH", email = "abirhasanpiash@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "anthropic>=2.14.0",
+    "google-genai>=3.6.1",
+    "httpx>=0.29.0",
+    "matplotlib>=3.11.2",
+    "regex>=2026.11.25",
+    "tiktoken>=0.14.0",
+    "torch>=2.15.0",
+]
 
 [project.scripts]
 tiny-gpt-bangla = "tiny_gpt_bangla:main"
@@ -62,3 +70,14 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.4",
 ]
+
+# ---------------------------------------------------------------- torch
+# macOS uses PyPI's build, which includes MPS. On Linux PyPI's build pulls in CUDA
+# (several GB), so CI takes the CPU-only build instead.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
