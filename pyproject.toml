@@ -1,7 +1,7 @@
 [project]
 name = "tiny-gpt-bangla"
 version = "0.1.0"
-description = "A character-level GPT, a BPE tokenizer and a KV cache in PyTorch, plus measured Bangla vs English token costs across three tokenizers."
+description = "A character-level GPT, a BPE tokenizer and a KV cache in PyTorch, plus measured Bangla vs English token costs across four tokenizers."
 readme = "README.md"
 authors = [
     { name = "MD. ABIR HASAN PIASH", email = "abirhasanpiash@gmail.com" }
