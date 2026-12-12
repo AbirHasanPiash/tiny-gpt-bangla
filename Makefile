@@ -1,6 +1,6 @@
 # The same commands work in every project. Run `make` to list them.
 .DEFAULT_GOAL := help
-.PHONY: help setup lint fmt test eval check up down keys clean data bpe costs
+.PHONY: help setup lint fmt test eval check up down keys clean data bpe costs demo cards
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-6s %s\n", $$1, $$2}'
@@ -47,3 +47,9 @@ bpe: ## Train the Bangla + English tokenizer
 
 costs: ## Measure Bangla vs English tokens across tokenizers
 	uv run --env-file .env python -m tiny_gpt_bangla.token_costs
+
+demo: ## Live demo: the GPT writing, with and without the KV cache
+	uv run python -m tiny_gpt_bangla.demo $(ARGS)
+
+cards: ## Write the demo video's two opening cards to runs/demo
+	uv run python -m tiny_gpt_bangla.cards

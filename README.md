@@ -126,21 +126,23 @@ git clone https://github.com/AbirHasanPiash/tiny-gpt-bangla.git
 cd tiny-gpt-bangla
 make setup     # install dependencies and the git hooks
 make data      # about a minute: Tiny Shakespeare, Wikipedia (bn, en), FLORES pairs
-make check     # lint, format check and 23 tests
+make check     # lint, format check and 32 tests
 
 # The GPT (about 85 minutes on an Apple M4 GPU), then the cache benchmark
 uv run python -m tiny_gpt_bangla.train --text data/shakespeare.txt --out runs/shakespeare
 uv run python -m tiny_gpt_bangla.speed --checkpoint runs/shakespeare/model.pt
+make demo     # the live part of the demo video
 
 # The tokenizer and the Bangla measurement
 make bpe                # train the 20,000-token tokenizer
 cp .env.example .env    # add GEMINI_API_KEY and ANTHROPIC_API_KEY for their rows
 make costs              # writes evals/token_costs.md
+make cards              # the demo video's two opening cards, in runs/demo
 ```
 
 ## Tests and CI
 
-23 unit tests run on every push to `main` and every pull request (GitHub Actions, Ubuntu,
+32 unit tests run on every push to `main` and every pull request (GitHub Actions, Ubuntu,
 CPU-only PyTorch). They check that a token can't see the future, that the cache gives the same
 logits as a full forward pass, that cached and uncached generation match, that top-k, top-p and
 temperature 0 behave, that the tokenizer round-trips Bangla, English, mixed text and emoji, and that
