@@ -8,6 +8,10 @@ tokenizers.
 
 Write-up: [What I now understand about attention and the KV cache](notes/attention-and-kv-cache.md)
 
+## Demo
+
+https://github.com/user-attachments/assets/36171ca5-c3b3-4bb9-b05d-3160494629c7
+
 ## Problem
 
 LLM APIs bill, rate-limit and cut off by tokens, and most tokenizers learned mostly from English.
