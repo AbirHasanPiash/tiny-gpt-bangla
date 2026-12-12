@@ -1,5 +1,6 @@
 """A small character-level GPT with a KV cache, in the shape "Let's build GPT" builds it."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
@@ -172,9 +173,14 @@ def generate(
     max_new_tokens: int,
     *,
     use_cache: bool = True,
+    on_token: Callable[[int], None] | None = None,
     **sampling: Any,
 ) -> Tensor:
-    """Extend idx by max_new_tokens tokens, with or without the KV cache."""
+    """Extend idx by max_new_tokens tokens, with or without the KV cache.
+
+    on_token, if given, receives each new token id (of the first sequence) as soon as it is
+    sampled: the way a streaming API sends text before the answer is finished.
+    """
     was_training = model.training
     model.eval()
     block_size = model.cfg.block_size
@@ -195,5 +201,7 @@ def generate(
             logits, _, _ = model(idx[:, -block_size:])
         next_token = sample_next(logits[:, -1, :], **sampling)
         idx = torch.cat((idx, next_token), dim=1)
+        if on_token is not None:
+            on_token(int(next_token[0, 0]))
     model.train(was_training)
     return idx

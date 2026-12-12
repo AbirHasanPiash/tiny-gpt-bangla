@@ -71,3 +71,10 @@ def test_top_p_keeps_only_enough_tokens_and_never_none() -> None:
 
 def test_zero_temperature_is_greedy() -> None:
     assert sample_next(torch.tensor([[0.0, 3.0, 1.0]]), temperature=0).item() == 1
+
+
+def test_on_token_streams_every_new_token_in_order() -> None:
+    model = make_model()
+    seen: list[int] = []
+    out = generate(model, torch.tensor([[1, 2, 3]]), 20, temperature=0, on_token=seen.append)
+    assert seen == out[0, 3:].tolist()
